@@ -12,19 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "1ad9f6b25cbb2afad021d032c709c435ca6b4735f4c45a2e3806ec2677695086",
-      "source": {
-        "revision": "1e2b35bb7e93cf2624ceeb9d447d8419cbb1df6a",
-        "path": "README.md",
-        "sha256": "34ced051be2e46dc0142f192f4deaeb8396798c02e5f4a83112890504cff7dda",
-        "authors": [
-          "Paul Erdős",
-          "J. Larson"
-        ],
-        "locator": "Erdős and Larson, printed page 129, opening paragraph on the equality case of the de Bruijn–Erdős theorem.",
-        "prior_credit": "Erdős and Larson restate the conjecture. Bruck and Ryser documented it as unsettled in 1949 and proved a congruence obstruction. Veblen and Bussey describe the classical finite-field construction. Lam, Thiel and Swiercz excluded order ten, independently rechecked with SAT certificates by Bright and coauthors."
-      },
       "reading": {
         "en": {
           "statement": "Must the order $q$ of every nondegenerate finite projective plane be a prime power, that is, $q=p^a$ for some prime $p$ and integer $a\\ge 1$?",
@@ -36,7 +23,44 @@
           "title": "有限射影平面的素数幂猜想",
           "value": "通过已知的有限域构造，必要性证明将完整刻画可出现的阶。给出一个阶为非素数幂的反例即可否证。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "阶零和阶一由 one_lt_order 排除。指数一允许素数阶。三点三线的三角形没有四点无三点共线的构形，近铅笔情形也由这一条件排除。",
+        "correspondence": {
+          "conclusion": "对每个平面的自然数阶，IsPrimePow 要求素数与正自然数指数，使其幂等于该阶。题面的正整数指数表达同一条件。",
+          "correspondence": "每个经典有限平面都可在 Type 中以有限的点与直线类型表示，并以唯一的连接与交点构造实例。固定 Lean 实例也给出该意义下的经典平面，阶在这两种表述中一致。",
+          "definitions": "固定 Mathlib 的 ProjectivePlane 由点线关联的两条唯一性公理、相应存在性及非退化构形给出。order 为过所选点的直线数减一，等于任一线的点数减一。",
+          "hypotheses": "全称范围包括两个有限类型、任意点线关联与满足射影平面公理的实例。四点无三点共线与固定定义在此有限范围等价。",
+          "reviewer": "site-review-w7aT6WtK5B4UuhkcaQBv784EN3zUeSjauatXtTBmBGA",
+          "scope": "覆盖所有非退化有限射影平面的必要条件，包括非德萨格平面。已知的有限域构造给出充分性，固定声明蕴含的反例方向只需一个非素数幂阶的平面。",
+          "source_statement": "Erdős 与 Larson 1982 年印刷第 129 页询问射影平面的阶是否只能是素数幂。该段把近铅笔结构与有限几何分列为 de Bruijn–Erdős 等号情形。"
+        },
+        "dependencies": "依赖题仓固定 Mathlib 56a005855ea17e0b0958f73ec801ae140b0a1679 的 Configuration 与 IsPrimePow 声明。开放命题与固定 Formal Conjectures 的 Erdos723.erdos_723 对照。",
+        "domains": "点与直线是两个可分别选择的有限类型，关联由 Membership 给出。阶、底数和指数采用自然数，正指数可与题面的正整数指数互换。",
+        "evidence": {
+          "audit_sha256": "0f445321bc172c7d6d849a060a0a6de51d0cbc7f2c154cc5c6e40432ca7b319f",
+          "owner_pull_request": 1,
+          "proposal_sha256": "4c95b5a69fae1e325aa2496fd05563e2d56dceeda5b29d520c397df9546515bd"
+        },
+        "nonvacuity": "二元域三维空间的一维与二维子空间按包含关系组成法诺平面，七点七线、每线三点，阶为二。",
+        "preparer": "site-publication-1e2b35bb7e93cf2624ceeb9d447d8419cbb1df6a",
+        "reviewer": "site-review-w7aT6WtK5B4UuhkcaQBv784EN3zUeSjauatXtTBmBGA",
+        "source_sha256": "34ced051be2e46dc0142f192f4deaeb8396798c02e5f4a83112890504cff7dda",
+        "target_digest": "1ad9f6b25cbb2afad021d032c709c435ca6b4735f4c45a2e3806ec2677695086"
+      },
+      "source": {
+        "authors": [
+          "Paul Erdős",
+          "J. Larson"
+        ],
+        "locator": "Erdős and Larson, printed page 129, opening paragraph on the equality case of the de Bruijn–Erdős theorem.",
+        "path": "README.md",
+        "prior_credit": "Erdős and Larson restate the conjecture. Bruck and Ryser documented it as unsettled in 1949 and proved a congruence obstruction. Veblen and Bussey describe the classical finite-field construction. Lam, Thiel and Swiercz excluded order ten, independently rechecked with SAT certificates by Bright and coauthors.",
+        "revision": "1e2b35bb7e93cf2624ceeb9d447d8419cbb1df6a",
+        "sha256": "34ced051be2e46dc0142f192f4deaeb8396798c02e5f4a83112890504cff7dda"
+      },
+      "state": "ready",
+      "target_digest": "1ad9f6b25cbb2afad021d032c709c435ca6b4735f4c45a2e3806ec2677695086"
     }
   }
 }

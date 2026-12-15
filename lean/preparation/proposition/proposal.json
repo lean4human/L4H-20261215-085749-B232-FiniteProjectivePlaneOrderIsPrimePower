@@ -1,0 +1,94 @@
+{
+  "clauses": [
+    {
+      "excerpt": "A nondegenerate finite projective plane has finitely many points and lines.",
+      "id": "finite-domain",
+      "lean_fragment": "∀ (P L : Type) [Membership P L] [Fintype P] [Fintype L]",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "任意两个不同的点恰在一条共同直线上，任意两条不同的直线恰交于一个点，并且存在四个点，其中任意三点不共线。",
+      "id": "incidence",
+      "lean_fragment": "[Configuration.ProjectivePlane P L]",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For order $q\\ge 2$, each line has $q+1$ points and the plane has $q^2+q+1$ points.",
+      "id": "order",
+      "lean_fragment": "Configuration.ProjectivePlane.order P L",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Must the order $q$ of every nondegenerate finite projective plane be a prime power, that is, $q=p^a$ for some prime $p$ and integer $a\\ge 1$?",
+      "id": "necessity",
+      "lean_fragment": "∀ (P L : Type) [Membership P L] [Fintype P] [Fintype L]\n    [Configuration.ProjectivePlane P L],\n    IsPrimePow (Configuration.ProjectivePlane.order P L)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-1e2b35bb7e93cf2624ceeb9d447d8419cbb1df6a",
+  "reading": {
+    "en": {
+      "contribution": "Prove that every nondegenerate finite projective plane has prime-power order, or exhibit a nondegenerate finite projective plane whose order has at least two distinct prime factors.",
+      "credit": "Bruck and Ryser recorded the question in 1949. Erdős restated it in 1981, and Erdős and Larson restated it in 1982. The earliest proposer is unknown.",
+      "motivation": "The finite-field construction realizes every prime-power order. A proof of necessity would determine all possible orders of nondegenerate finite projective planes.",
+      "statement": "Must the order $q$ of every nondegenerate finite projective plane be a prime power, that is, $q=p^a$ for some prime $p$ and integer $a\\ge 1$?",
+      "title": "Prime power conjecture for finite projective planes"
+    },
+    "zh": {
+      "contribution": "证明每个非退化有限射影平面的阶为素数幂，或给出一个阶含两个不同素因子的非退化有限射影平面。",
+      "credit": "布鲁克与赖泽在一九四九年记载此问。埃尔德什在一九八一年重述，埃尔德什与拉尔森在一九八二年再次重述。首提者仍待考。",
+      "motivation": "有限域构造实现了每一个素数幂阶。证明必要性即可确定非退化有限射影平面的全部可能阶数。",
+      "statement": "每个非退化有限射影平面的阶 $q$ 是否必为素数幂，即是否存在素数 $p$ 和整数 $a\\ge 1$ 使 $q=p^a$？",
+      "title": "有限射影平面的素数幂猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261215-085749-B232-FiniteProjectivePlaneOrderIsPrimePower",
+  "review_scope": {
+    "boundary_cases": "阶零和阶一由 one_lt_order 排除。指数一允许素数阶。三点三线的三角形没有四点无三点共线的构形，近铅笔情形也由这一条件排除。",
+    "correspondence": {
+      "conclusion": "对每个平面的自然数阶，IsPrimePow 要求素数与正自然数指数，使其幂等于该阶。题面的正整数指数表达同一条件。",
+      "correspondence": "每个经典有限平面都可在 Type 中以有限的点与直线类型表示，并以唯一的连接与交点构造实例。固定 Lean 实例也给出该意义下的经典平面，阶在这两种表述中一致。",
+      "definitions": "固定 Mathlib 的 ProjectivePlane 由点线关联的两条唯一性公理、相应存在性及非退化构形给出。order 为过所选点的直线数减一，等于任一线的点数减一。",
+      "hypotheses": "全称范围包括两个有限类型、任意点线关联与满足射影平面公理的实例。四点无三点共线与固定定义在此有限范围等价。",
+      "reviewer": "site-review-w7aT6WtK5B4UuhkcaQBv784EN3zUeSjauatXtTBmBGA",
+      "scope": "覆盖所有非退化有限射影平面的必要条件，包括非德萨格平面。已知的有限域构造给出充分性，固定声明蕴含的反例方向只需一个非素数幂阶的平面。",
+      "source_statement": "Erdős 与 Larson 1982 年印刷第 129 页询问射影平面的阶是否只能是素数幂。该段把近铅笔结构与有限几何分列为 de Bruijn–Erdős 等号情形。"
+    },
+    "dependencies": "依赖题仓固定 Mathlib 56a005855ea17e0b0958f73ec801ae140b0a1679 的 Configuration 与 IsPrimePow 声明。开放命题与固定 Formal Conjectures 的 Erdos723.erdos_723 对照。",
+    "domains": "点与直线是两个可分别选择的有限类型，关联由 Membership 给出。阶、底数和指数采用自然数，正指数可与题面的正整数指数互换。",
+    "nonvacuity": "二元域三维空间的一维与二维子空间按包含关系组成法诺平面，七点七线、每线三点，阶为二。",
+    "preparer": "site-publication-1e2b35bb7e93cf2624ceeb9d447d8419cbb1df6a",
+    "reviewer": "site-review-w7aT6WtK5B4UuhkcaQBv784EN3zUeSjauatXtTBmBGA",
+    "source_sha256": "34ced051be2e46dc0142f192f4deaeb8396798c02e5f4a83112890504cff7dda",
+    "target_digest": "1ad9f6b25cbb2afad021d032c709c435ca6b4735f4c45a2e3806ec2677695086"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Paul Erdős",
+      "J. Larson"
+    ],
+    "locator": "Erdős and Larson, printed page 129, opening paragraph on the equality case of the de Bruijn–Erdős theorem.",
+    "path": "README.md",
+    "prior_credit": "Erdős and Larson restate the conjecture. Bruck and Ryser documented it as unsettled in 1949 and proved a congruence obstruction. Veblen and Bussey describe the classical finite-field construction. Lam, Thiel and Swiercz excluded order ten, independently rechecked with SAT certificates by Bright and coauthors.",
+    "revision": "1e2b35bb7e93cf2624ceeb9d447d8419cbb1df6a",
+    "sha256": "34ced051be2e46dc0142f192f4deaeb8396798c02e5f4a83112890504cff7dda"
+  },
+  "source_digest": "34ced051be2e46dc0142f192f4deaeb8396798c02e5f4a83112890504cff7dda",
+  "sources": {
+    "README.md": {
+      "sha256": "34ced051be2e46dc0142f192f4deaeb8396798c02e5f4a83112890504cff7dda"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\n/-- The prime power conjecture for nondegenerate finite projective planes. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (P L : Type) [Membership P L] [Fintype P] [Fintype L]\n    [Configuration.ProjectivePlane P L],\n    IsPrimePow (Configuration.ProjectivePlane.order P L)\n",
+    "state": "preparing",
+    "target_digest": "1ad9f6b25cbb2afad021d032c709c435ca6b4735f4c45a2e3806ec2677695086"
+  },
+  "target_id": "proposition"
+}

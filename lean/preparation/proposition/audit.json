@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "有限类型本身可以为空。随后构形给出点与线的存在，因此空类型、只有一个点的结构以及缺少直线的结构都无法成为实例。",
+      "clause": "finite-domain",
+      "conclusion": "这一条确定必要性陈述所量化的对象。给定有限关联结构并满足射影平面公理后，结论检验该结构的阶是否为素数幂。",
+      "definitions": "Membership P L 表示点在直线上，两个 Fintype 分别给出点集和线集的有限枚举。有限集合可用 Type 中的有限类型作等价表示。",
+      "dependencies": "Fintype P 和 Fintype L 向固定 Mathlib 的计数定理提供相应的 Finite 实例，也为点集、线集的基数提供定义。",
+      "hypotheses": "有限性同时适用于点与线。Bruck 与 Ryser 从有限点集出发，每条线由其任意两个不同点唯一确定，因此直线数也有限。",
+      "nonvacuity": "法诺平面的点与直线可分别用七元类型编码，关联可由三维二元向量空间的子空间包含关系给出。",
+      "quantifiers": "外层全称遍历点类型、直线类型及两者间的关联和有限枚举。每个具备随后平面实例的有限关联结构都在范围内。",
+      "scope_and_credit": "1982 年等号情形以有限底集和有限区组族呈现。Lean 采用等价的有限关联结构，保留有限性且涵盖任何有限同构表示。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "三角形满足点线对的唯一性，但每条线仅含两点。近铅笔结构的任意四点中至少三点在长线上，两种退化结构都无法见证非退化公理。",
+      "clause": "incidence",
+      "conclusion": "取非共线三点 A、B、C，在 AB 和 AC 上各取一个额外点 D、E。B、D 与 C、E 分居两线并避开交点 A，故这四点无三点共线。",
+      "definitions": "HasLines 与 HasPoints 提供连接和相交的存在性，eq_or_eq 提供唯一性。给定四点 A、B、C、D，可用 A、B、C 及直线 AD、BC、BD 见证 exists_config。",
+      "dependencies": "固定源码 Configuration.lean 第 72 至 87 行给出关联字段，第 334 至 337 行给出 ProjectivePlane 构形，第 410 至 424 行给出统一线长和阶下界。",
+      "hypotheses": "反向由 exists_config 知道第二条线有两个不同的指定点和它与第一条线的交点，三者互异。pointCount_eq 令每条线都至少有三个点。",
+      "nonvacuity": "二元域三维空间的三个坐标向量与三个坐标全为一的向量所张成的一维子空间给出四点，任取三个代表向量皆线性无关。",
+      "quantifiers": "连接公理对任意两个不同点成立，相交公理对任意两条不同线成立。非退化性只要求存在一组四点，每个三点子集皆不共线。",
+      "scope_and_credit": "1949 年公理采用每线至少三点的有限平面约定。给定点线唯一性及至少两条线，该约定可取非共线三点并在两条边上补点，得到同一非退化范围。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "one_lt_order 给出阶严格大于一。阶二时每线三点，全平面七点，同时说明自然数减一在此处确实对应普通线长减一。",
+      "clause": "order",
+      "conclusion": "pointCount_eq 确认每线点数为阶加一，card_points 与 card_lines 确认总数各为阶的平方加阶再加一。",
+      "definitions": "order 取 exists_config 所选点的 lineCount 减一。pointCount_eq 将它转换为原刊采用的每线点数减一，所得数与选点无关。",
+      "dependencies": "题仓固定 Configuration.lean 的 order、lineCount_eq、pointCount_eq、one_lt_order、card_points 和 card_lines 提供定义与断言。",
+      "hypotheses": "两个基类型的有限性和 ProjectivePlane 实例足以使用阶与计数定理。题面给出的数量关系可由公理推出，无须另给一份区组计数假设。",
+      "nonvacuity": "法诺平面中每点所在三条线，任一条线有三个点。order 因而等于二，点数与线数的两种基数公式均给出七。",
+      "quantifiers": "每个固定的有限平面确定一个自然数阶。对任一点和任一线，过点的线数与线上点数都等于该阶加一。",
+      "scope_and_credit": "原刊的 1949 年记号 N、1981 年的 k、1982 年的 u 及冻结稿的 q 都表示线长减一。三篇文献的点数表达式对应同一个阶。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "指数一给出素数阶，指数零会给出一且被严格正条件排除。阶至少为二，因此反例阶的质因数分解须出现至少两个不同素因子。",
+      "clause": "necessity",
+      "conclusion": "命题断言每个已存在平面的阶是素数幂。否证需要某个满足全部平面公理的有限关联结构，其阶不能写成正的素数幂。",
+      "definitions": "固定 IsPrimePow 在自然数上的展开要求 Nat.Prime p、指数正及 p 的对应幂等于阶。交换等式两侧可得题面写法。",
+      "dependencies": "固定 Mathlib 的 isPrimePow_nat_iff 核实素性与正指数。固定 Formal Conjectures 的主声明只用于核对同一全称命题的写法。",
+      "hypotheses": "只使用有限点线类型、关联和射影平面实例。论域包括所有满足该关联公理的有限平面，也包括非德萨格平面。",
+      "nonvacuity": "二元域构造给出阶二的实例，其底数二、指数一满足结论。素数幂阶的有限域构造提供整族实例。",
+      "quantifiers": "全称量词先选定任意非退化有限平面。素数底数和正自然数指数位于结论内的存在量词，可随平面的阶而变化。",
+      "scope_and_credit": "1949 年原刊记载开放并给出部分同余障碍，1981 年和 1982 年文献重述一般必要性。排除十阶只解决一个阶的存在性。",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "4c95b5a69fae1e325aa2496fd05563e2d56dceeda5b29d520c397df9546515bd",
+  "repository": "lean4human/L4H-20261215-085749-B232-FiniteProjectivePlaneOrderIsPrimePower",
+  "reviewer_operation": "site-review-w7aT6WtK5B4UuhkcaQBv784EN3zUeSjauatXtTBmBGA",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "1949 年第 88 页把每线至少三点纳入公理，并将共同线长减一记为阶。1981 年第六节用均匀区组系统重述同一存在性范围，1982 年第 129 页对等号情形中的有限几何询问同一必要条件。四项条款覆盖有限性、关联公理及非退化性、阶与计数、全称必要条件。证明 Lean 命题可正面回答原问，给出非素数幂阶的平面可否证它。",
+  "source_digest": "34ced051be2e46dc0142f192f4deaeb8396798c02e5f4a83112890504cff7dda",
+  "target_id": "proposition"
+}
