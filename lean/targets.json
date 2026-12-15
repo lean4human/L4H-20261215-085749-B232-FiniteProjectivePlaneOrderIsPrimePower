@@ -9,5 +9,34 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261215-085749-B232-FiniteProjectivePlaneOrderIsPrimePower",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "1ad9f6b25cbb2afad021d032c709c435ca6b4735f4c45a2e3806ec2677695086",
+      "source": {
+        "revision": "676eb9313e3de915a33bd3f4e719d9135558d4d6",
+        "path": "README.md",
+        "sha256": "0810b440d794a98ae17931f73b62436998a04bc2aa7fc9759a10465087be0f1e",
+        "authors": [
+          "Paul Erdős",
+          "J. Larson"
+        ],
+        "locator": "Erdős and Larson, printed page 129, opening paragraph on the equality case of the de Bruijn–Erdős theorem.",
+        "prior_credit": "Erdős and Larson restate the conjecture. Bruck and Ryser documented it as unsettled in 1949 and proved a congruence obstruction. Veblen and Bussey describe the classical finite-field construction. Lam, Thiel and Swiercz excluded order ten, independently rechecked with SAT certificates by Bright and coauthors."
+      },
+      "reading": {
+        "en": {
+          "statement": "Must the order $q$ of every nondegenerate finite projective plane be a prime power, that is, $q=p^a$ for some prime $p$ and integer $a\\ge 1$?",
+          "title": "Prime power conjecture for finite projective planes",
+          "value": "A proof would characterize the possible orders together with the finite-field construction. A single non-prime-power order would disprove necessity."
+        },
+        "zh": {
+          "statement": "每个非退化有限射影平面的阶 $q$ 是否必为素数幂，即是否存在素数 $p$ 和整数 $a\\ge 1$ 使 $q=p^a$？",
+          "title": "有限射影平面的素数幂猜想",
+          "value": "通过已知的有限域构造，必要性证明将完整刻画可出现的阶。给出一个阶为非素数幂的反例即可否证。"
+        }
+      }
+    }
+  }
 }
